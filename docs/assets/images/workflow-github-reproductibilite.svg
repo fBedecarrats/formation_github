@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="520" viewBox="0 0 1200 520" role="img" aria-labelledby="title desc">
+  <title id="title">Parcours GitHub et reproductibilité</title>
+  <desc id="desc">Schéma montrant les étapes dépôt, modification, commit, README, partage et réutilisation.</desc>
+  <defs>
+    <style>
+      .bg { fill: #f7f8fb; }
+      .box { fill: #ffffff; stroke: #2f3a4a; stroke-width: 2; rx: 22; }
+      .accent { fill: #e8f1ff; stroke: #2b6cb0; stroke-width: 2; rx: 22; }
+      .text { font-family: Arial, sans-serif; fill: #18202c; font-size: 26px; font-weight: 700; text-anchor: middle; }
+      .small { font-family: Arial, sans-serif; fill: #374151; font-size: 18px; text-anchor: middle; }
+      .arrow { stroke: #2b6cb0; stroke-width: 5; fill: none; marker-end: url(#arrowhead); }
+    </style>
+    <marker id="arrowhead" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2,2 L10,6 L2,10 Z" fill="#2b6cb0" />
+    </marker>
+  </defs>
+  <rect class="bg" x="0" y="0" width="1200" height="520" />
+  <text x="600" y="58" class="text" font-size="32">Un parcours simple pour rendre un projet réutilisable</text>
+
+  <rect class="accent" x="55" y="135" width="150" height="120" />
+  <text class="text" x="130" y="185">Dépôt</text>
+  <text class="small" x="130" y="218">un lieu commun</text>
+
+  <path class="arrow" d="M215 195 H290" />
+  <rect class="box" x="300" y="135" width="150" height="120" />
+  <text class="text" x="375" y="185">Modifier</text>
+  <text class="small" x="375" y="218">une étape claire</text>
+
+  <path class="arrow" d="M460 195 H535" />
+  <rect class="accent" x="545" y="135" width="150" height="120" />
+  <text class="text" x="620" y="185">Commit</text>
+  <text class="small" x="620" y="218">une trace datée</text>
+
+  <path class="arrow" d="M705 195 H780" />
+  <rect class="box" x="790" y="135" width="150" height="120" />
+  <text class="text" x="865" y="185">README</text>
+  <text class="small" x="865" y="218">le mode d'emploi</text>
+
+  <path class="arrow" d="M950 195 H1025" />
+  <rect class="accent" x="1035" y="135" width="150" height="120" />
+  <text class="text" x="1110" y="185">Partager</text>
+  <text class="small" x="1110" y="218">un accès maîtrisé</text>
+
+  <path class="arrow" d="M1110 265 C1110 365 910 390 760 390 H450 C310 390 150 360 130 275" />
+  <text class="text" x="600" y="395">Réutiliser · vérifier · transmettre</text>
+  <text class="small" x="600" y="430">La reproductibilité vient de l'ensemble : versions, documentation, droits et contexte.</text>
+</svg>

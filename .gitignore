@@ -1,0 +1,3 @@
+test*
+/.quarto/
+**/*.quarto_ipynb

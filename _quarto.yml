@@ -1,0 +1,31 @@
+project:
+  type: default
+  output-dir: docs
+  render:
+    - index.qmd
+
+format:
+  revealjs:
+    theme: [default, _extensions/grantmcdermott/clean/clean.scss]
+    lang: fr
+    chalkboard: true
+    slide-number: c/t
+    show-slide-number: all
+    progress: true
+    controls: false
+    hash: true
+    navigation-mode: linear
+    transition: fade
+    background-transition: none
+    center: false
+    width: 1050
+    height: 700
+    margin: 0.1
+    footer: "PSF CREONS · Atelier GitHub"
+    smaller: false
+    preview-links: auto
+
+execute:
+  echo: true
+  warning: false
+  message: false

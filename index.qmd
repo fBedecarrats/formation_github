@@ -1,0 +1,592 @@
+---
+title: "GitHub pour une recherche ouverte, collaborative et reproductible"
+subtitle: "PSF CREONS · Atelier GitHub<br><a href='https://github.com/fBedecarrats/formation_github' class='button'>Dépôt GitHub</a>"
+author:
+  - "Florent Bédécarrats"
+date: "2026-05-29"
+format:
+  revealjs:
+    menu: true
+    chalkboard:
+      buttons: true
+---
+
+## Objectif de la séance
+
+À la fin de l'atelier, vous devez pouvoir :
+
+- **comprendre** à quoi sert GitHub en recherche
+- **versionner** un petit projet 
+- **documenter** un dépôt avec un `README`
+- **collaborer** sans écraser le travail des autres
+- **relier** ces gestes à la reproductibilité
+- **publier** le redu sous forme de page web (facultatif)
+- **transmettre** une version courte de la séance
+
+::: {.notes}
+Insister dès le départ sur la finalité : GitHub n'est pas présenté comme un outil de développeur, mais comme un outil de traçabilité, de documentation et de collaboration.
+:::
+
+## Message principal
+
+> GitHub n'est pas une fin en soi.
+>
+> C'est un support concret pour rendre un travail plus traçable, plus collaboratif, plus partageable et donc plus reproductible.
+
+::: {.notes}
+Cette formulation doit revenir plusieurs fois dans la séance. Elle permet de rassurer un public non spécialiste et d'éviter une entrée trop technique.
+:::
+
+## Pourquoi GitHub dans le cadre de CREONS ?
+
+Le programme CREONS vise à renforcer des pratiques de recherche :
+
+- ouvertes
+- reproductibles
+- équitables
+- collaboratives
+- transmissibles entre institutions
+
+GitHub apporte un espace commun pour documenter, suivre et partager ces pratiques.
+
+::: {.notes}
+Rattacher GitHub aux objectifs du programme : former des ambassadeur·rices, mutualiser les contenus, faciliter l'actualisation et la réutilisation locale.
+:::
+
+
+## Problème courant
+
+Dans beaucoup de projets, on trouve :
+
+- `rapport_final.docx`
+- `rapport_final_v2.docx`
+- `rapport_final_corrige.docx`
+- `rapport_final_vraiment_final.docx`
+(cf. https://phdcomics.com/comics.php?n=1531)
+
+La question n'est plus seulement : **où est le fichier ?**
+
+La question devient : **quelle version a produit quel résultat ?**
+
+::: {.notes}
+Utiliser cet exemple comme point d'entrée très concret. Tout le monde a connu ce problème, même sans coder.
+:::
+
+## Ce que GitHub aide à faire
+
+- garder un **historique**
+- expliquer les **modifications**
+- retrouver une **version précise**
+- partager un projet avec un lien stable
+- travailler à plusieurs sans multiplier les copies
+- rendre un support ou un protocole réutilisable
+
+::: {.notes}
+Éviter pour l'instant les branches, les forks et les pull requests. Rester sur les gestes essentiels.
+:::
+
+## Vocabulaire minimal
+
+| Mot | Sens simple |
+|---|---|
+| Git | outil qui enregistre les versions |
+| GitHub | plateforme qui héberge et partage les dépôts |
+| dépôt | dossier de projet suivi dans le temps |
+| commit | point d'enregistrement commenté |
+| historique | liste des versions et des changements |
+| README | page d'accueil qui explique le projet |
+
+::: {.notes}
+Ne pas supposer que les termes sont connus. Les traduire en usages concrets.
+:::
+
+## Git, GitHub et stockage classique
+
+Un stockage classique répond surtout à la question :
+
+> Où est mon fichier ?
+
+Git et GitHub ajoutent trois questions :
+
+> Qu'est-ce qui a changé ?
+>
+> Pourquoi ?
+>
+> Par qui ?
+
+::: {.notes}
+Faire comprendre que GitHub n'est pas seulement un Dropbox pour code. La valeur ajoutée est l'historique documenté.
+:::
+
+## Démonstration fil rouge
+
+Créer un dépôt très simple contenant :
+
+- un fichier `README.md`
+- une fiche de protocole ou de formation
+- une petite donnée d'exemple ou un script
+- un historique avec quelques commits explicites
+
+::: {.notes}
+Choisir un exemple non intimidant : support de formation, protocole d'enquête, liste de ressources, mini-script d'analyse.
+:::
+
+## Manipulations prévues
+
+Pendant l'atelier, les participant·es manipulent directement :
+
+1. **explorer** un dépôt GitHub existant
+2. **créer** ou utiliser un dépôt de démonstration
+3. **modifier** un fichier Markdown
+4. **faire un commit** avec un message explicite
+5. **lire l'historique** d'un fichier
+6. **améliorer un README**
+7. **ouvrir une issue** pour proposer une amélioration
+8. **choisir une licence** adaptée au partage envisagé
+
+::: {.notes}
+Le point 8 ne doit pas devenir un cours juridique. Il s'agit d'installer le réflexe : avant de publier, préciser les conditions de réutilisation.
+:::
+
+## Créer un dépôt
+
+Décisions minimales :
+
+- nom clair
+- description courte
+- dépôt public ou privé
+- création d'un `README`
+- licence si le dépôt doit être réutilisé
+
+::: {.notes}
+Montrer l'interface GitHub. Ne pas entrer tout de suite dans les détails de licence : dire qu'il faut y revenir avant une publication complète.
+:::
+
+## Organiser un dépôt simple
+
+Structure possible :
+
+```text
+mon-projet/
+├── README.md
+├── documentation/
+├── data/
+├── scripts/
+└── outputs/
+```
+
+L'important est que la logique soit compréhensible par une autre personne.
+
+::: {.notes}
+Adapter selon le public. Pour une formation, remplacer éventuellement data/scripts par supports/exercices/ressources.
+:::
+
+## Manipulation 1 · Explorer un dépôt
+
+Objectif : comprendre ce qu'une autre personne voit en arrivant sur un dépôt.
+
+À observer :
+
+- nom et description du dépôt
+- présence d'un `README`
+- organisation des dossiers
+- historique des commits
+- licence éventuelle
+- lien de publication ou de rendu
+
+::: {.notes}
+Utiliser soit ce dépôt, soit le dépôt Zotero comme exemple. Demander : qu'est-ce qui est immédiatement compréhensible ? qu'est-ce qui manque pour réutiliser ?
+:::
+
+## Modifier un fichier
+
+Routine simple :
+
+1. ouvrir le fichier
+2. faire une modification limitée
+3. vérifier le résultat
+4. écrire un message de commit clair
+5. enregistrer la version
+
+::: {.notes}
+Insister sur la taille raisonnable des modifications. Un commit doit raconter une étape compréhensible.
+:::
+
+## Manipulation 2 · Modifier et committer
+
+Objectif : enregistrer une étape proprement.
+
+Consigne :
+
+1. ouvrir un fichier `README.md`
+2. ajouter une section « Objectif » ou « Réutilisation »
+3. vérifier les changements
+4. écrire un message de commit clair
+5. retrouver ce commit dans l'historique
+
+::: {.notes}
+Cette manipulation peut être faite entièrement dans l'interface GitHub pour éviter de dépendre du terminal.
+:::
+
+## Écrire un bon commit
+
+Un message utile indique :
+
+- ce qui change
+- pourquoi cela change
+- à quelle étape cela correspond
+
+Exemples :
+
+- `Ajoute les objectifs pédagogiques`
+- `Corrige la consigne de l'exercice`
+- `Documente la source des données`
+
+::: {.notes}
+Contraster avec un mauvais message comme “modifs” ou “final”.
+:::
+
+## Lire l'historique
+
+L'historique sert à :
+
+- retrouver une étape antérieure
+- comprendre la progression d'un travail
+- repérer l'origine d'une modification
+- justifier une version utilisée dans une analyse
+
+::: {.notes}
+Montrer un exemple d'historique avec deux ou trois commits seulement. Ne pas surcharger.
+:::
+
+## Manipulation 3 · Comprendre la traçabilité
+
+Objectif : relier historique GitHub et reproductibilité.
+
+Questions à poser :
+
+- quelle modification a été faite ?
+- qui l'a faite ?
+- quand ?
+- le message permet-il de comprendre pourquoi ?
+- pourrait-on retrouver la version utilisée pendant une séance ?
+
+::: {.notes}
+Faire verbaliser la différence entre « fichier stocké » et « fichier versionné ».
+:::
+
+## Le README comme porte d'entrée
+
+Un `README` utile répond à quatre questions :
+
+- De quoi s'agit-il ?
+- À quoi servent les fichiers ?
+- Comment réutiliser le projet ?
+- Qui contacter ou citer ?
+
+::: {.notes}
+Faire le lien direct avec la reproductibilité : sans README, le dépôt est souvent difficile à réutiliser.
+:::
+
+## Exemple de README minimal
+
+```markdown
+# Titre du projet
+
+## Objectif
+
+Ce dépôt contient...
+
+## Organisation
+
+- `documentation/` : notes et sources
+- `scripts/` : traitements
+- `outputs/` : résultats produits
+
+## Réutilisation
+
+Étapes pour reproduire ou adapter le travail.
+```
+
+::: {.notes}
+On peut demander aux participant·es de repartir avec ce modèle et de l'adapter.
+:::
+
+## Manipulation 4 · Améliorer un README
+
+Objectif : rendre un dépôt réutilisable par une personne absente de la séance.
+
+À ajouter au minimum :
+
+- objectif du projet
+- contenu des dossiers
+- mode de réutilisation
+- source des données ou documents
+- licence ou conditions de partage
+
+::: {.notes}
+Cette manipulation prépare directement la fiche exercice. Elle montre que la reproductibilité dépend autant de la documentation que de l'outil.
+:::
+
+## Collaborer simplement
+
+Premiers gestes collaboratifs :
+
+- partager le lien du dépôt
+- inviter un·e collaborateur·rice
+- ouvrir une issue pour discuter une tâche
+- relire une modification avant intégration
+
+::: {.notes}
+Présenter les issues comme une liste de tâches discutables, pas comme un outil réservé aux développeurs.
+:::
+
+## Issues : discuter sans perdre l'information
+
+Une issue peut servir à :
+
+- poser une question
+- signaler un problème
+- proposer une amélioration
+- documenter une décision
+- répartir une tâche
+
+::: {.notes}
+Montrer une issue très simple : “Ajouter les consignes de l'exercice”.
+:::
+
+## Manipulation 5 · Ouvrir une issue utile
+
+Objectif : garder une trace d'une question ou d'une amélioration.
+
+Exemples d'issues :
+
+- « préciser la source d'une image »
+- « ajouter une licence au dépôt »
+- « clarifier la consigne de l'exercice »
+- « vérifier que le rendu GitHub Pages fonctionne »
+
+
+
+::: {.notes}
+Présenter l'issue comme un carnet de bord collaboratif. Ce n'est pas seulement un outil de signalement de bug.
+:::
+
+## Pull requests : relire avant de fusionner
+
+Une pull request permet de :
+
+- proposer une modification
+- la discuter
+- la relire
+- garder une trace de la décision
+
+À ce stade, il suffit de comprendre le principe.
+
+::: {.notes}
+Ne pas faire une longue démonstration si le temps est court. Mentionner comme prolongement collaboratif.
+:::
+
+## Reproductibilité : le lien explicite
+
+GitHub contribue à la reproductibilité parce qu'il aide à savoir :
+
+- quelle version a été utilisée
+- quels fichiers étaient présents
+- quelles consignes accompagnaient le projet
+- quelles modifications ont été faites
+- comment réexécuter ou réadapter le travail
+
+::: {.notes}
+Faire le lien avec protocoles, supports de formation, scripts, carnets de terrain ou documents méthodologiques.
+:::
+
+## Science ouverte : cinq verbes
+
+GitHub peut aider à :
+
+- **partager**
+- **documenter**
+- **attribuer**
+- **réutiliser**
+- **transmettre**
+
+::: {.notes}
+Relier ces verbes aux objectifs CREONS : diffusion locale, formation de formateurs, mutualisation académique.
+:::
+
+## Licences : pourquoi en parler ?
+
+Publier un dépôt ne dit pas automatiquement ce que les autres peuvent faire avec son contenu.
+
+Une licence sert à préciser :
+
+- ce qui peut être réutilisé
+- sous quelles conditions
+- comment attribuer le travail
+- ce qui reste protégé ou non publiable
+
+::: {.notes}
+Point important : dépôt public ne signifie pas absence de droits. Sans licence claire, la réutilisation peut rester juridiquement ambiguë.
+:::
+
+## Choisir une licence : réflexe minimal
+
+![](assets/images/licences-decision.svg){fig-alt="Schéma d'aide au choix : contenus pédagogiques, code, données et images demandent des décisions de licence différentes." width="88%"}
+
+::: {.notes}
+Rester prudent : il ne s'agit pas de donner un avis juridique définitif. L'objectif est d'identifier les objets à licencier et les points à vérifier.
+:::
+
+## Licences : cas fréquents
+
+| Objet | Question à se poser | Piste courante |
+|---|---|---|
+| support pédagogique | peut-il être adapté et repartagé ? | Creative Commons |
+| code ou script | peut-il être réutilisé dans un autre projet ? | licence logicielle |
+| données | sont-elles sensibles ou réidentifiables ? | accès restreint ou licence adaptée |
+| images | ai-je le droit de les republier ? | source et licence documentées |
+
+::: {.notes}
+Insister sur les images et les données : ce sont souvent les points les plus risqués. Prévoir un dossier assets/images avec sources documentées.
+:::
+
+## Exercice pratique
+
+Par petit groupe :
+
+1. créer ou compléter un dépôt
+2. ajouter un mini-support ou mini-projet
+3. rédiger un `README` minimal
+4. faire au moins deux commits explicites
+5. ajouter une issue utile
+6. proposer une licence ou expliquer pourquoi aucune licence n'est encore choisie
+7. expliquer en quoi le dépôt devient plus réutilisable
+
+::: {.notes}
+Prévoir un dépôt modèle si la création de comptes ou l'accès réseau pose problème.
+:::
+
+## Trois exercices possibles
+
+Selon le temps disponible :
+
+| Exercice | Durée | Sortie attendue |
+|---|---:|---|
+| Découverte guidée | 20 min | diagnostic rapide d'un dépôt |
+| Mini-dépôt documenté | 45 min | README, commits, issue, licence |
+| Relecture croisée | 25 min | suggestions d'amélioration entre groupes |
+
+::: {.notes}
+Cela donne de la flexibilité. Si la séance prend du retard, garder au moins la découverte guidée et l'amélioration du README.
+:::
+
+## Sortie attendue de l'exercice
+
+Chaque groupe doit produire :
+
+- un dépôt compréhensible
+- un historique simple
+- un `README` utile
+- une issue documentant une amélioration possible
+- une décision provisoire sur la licence
+- une consigne ou un protocole réutilisable
+- une phrase expliquant le lien avec la reproductibilité
+
+::: {.notes}
+Privilégier la clarté plutôt que la sophistication technique.
+:::
+
+## Refaire cette formation en 2h
+
+Version courte à transmettre ensuite :
+
+1. 15 min · pourquoi GitHub en recherche ?
+2. 20 min · vocabulaire minimal et démonstration guidée
+3. 25 min · créer ou explorer un dépôt
+4. 25 min · modifier, committer, lire l'historique
+5. 20 min · écrire un README utile
+6. 15 min · partage, reproductibilité, questions
+
+::: {.notes}
+Cette diapo est indispensable pour la logique de formation de formateurs. Elle donne un canevas réaliste que les participant·es peuvent reprendre localement.
+:::
+
+## Conclusion
+
+Pour un projet de recherche ou de formation, GitHub devient utile quand il permet de :
+
+- retrouver les versions
+- comprendre les choix
+- collaborer proprement
+- publier des supports
+- faciliter la réutilisation
+- transmettre une méthode
+
+::: {.notes}
+Revenir au message principal. L'outil ne remplace pas les bonnes pratiques pédagogiques et scientifiques ; il les soutient.
+:::
+
+# Annexes
+
+## Annexe · Dépôt public ou privé ?
+
+Un dépôt **privé** est utile pour :
+
+- préparer un travail non finalisé
+- collaborer en petit groupe
+- protéger des informations sensibles
+
+Un dépôt **public** est utile pour :
+
+- partager un support
+- publier un protocole
+- rendre un script réutilisable
+- faciliter la citation et la transmission
+
+::: {.notes}
+Rappeler que toutes les données ne doivent pas être publiées. Science ouverte ne signifie pas mise en ligne sans discernement.
+:::
+
+## Annexe · Licences
+
+Avant de publier, préciser les conditions de réutilisation :
+
+- licence pour les contenus pédagogiques
+- licence pour le code
+- droits sur les images
+- contraintes éventuelles sur les données
+
+Directives en France : 
+
+::: {.notes}
+Ne pas improviser sur les données sensibles. Pour les supports, mentionner les licences Creative Commons comme piste à discuter.
+:::
+
+## Annexe · GitHub Pages
+
+GitHub Pages permet de publier un support HTML depuis un dépôt.
+
+Configuration simple :
+
+- générer le site dans `docs/`
+- publier la branche `main`
+- choisir le dossier `/docs`
+- vérifier que `docs/index.html` existe
+
+::: {.notes}
+Relier à ce dépôt : Quarto produit le rendu dans docs pour simplifier la publication.
+:::
+
+## Annexe · Archiver et citer
+
+Pour aller plus loin :
+
+- stabiliser une version
+- créer une release
+- associer le dépôt à un service d'archivage
+- citer une version précise
+
+::: {.notes}
+Mentionner Software Heritage comme prolongement possible, sans l'intégrer à la séance de base.
+:::
